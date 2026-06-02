@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Episode": {
+      "title": "Episode",
+      "description": "An episode of an anime series",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique episode identifier" },
+        "title": { "type": "string", "description": "Title of the episode" },
+        "videoUrl": { "type": "string", "description": "Streaming video URL for the episode" },
+        "duration": { "type": "string", "description": "Duration/runtime of the episode" }
+      },
+      "required": ["id", "title", "videoUrl"]
+    },
+    "Anime": {
+      "title": "Anime",
+      "description": "Anime show details including catalog information and episodes",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The anime series title" },
+        "description": { "type": "string", "description": "Brief plot summary" },
+        "coverUrl": { "type": "string", "description": "URL of the cover/poster image" },
+        "category": { "type": "string", "description": "Anime genre/category" },
+        "rating": { "type": "number", "description": "Display rating of the series (0 to 10)" },
+        "episodes": {
+          "type": "array",
+          "description": "Array of episodes for this anime"
+        }
+      },
+      "required": ["title", "description", "coverUrl", "category", "rating", "episodes"]
+    }
+  },
+  "firestore": {
+    "animes/{animeId}": {
+      "schema": "Anime",
+      "description": "The collections of all anime and their respective episodes"
+    }
+  }
+}
